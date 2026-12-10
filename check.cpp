@@ -1,19 +1,30 @@
 #include <bits/stdc++.h>
+int cmp(const void *a, const void *b); // 辅助：qsort用的升序比较
+int order(int s[], int len, int tar);  // 顺序查找：从后往前找tar，返回1base位序（0表示未找到）
+int bisearch(int s[], int len, int tar); // 折半查找：先排序，返回tar的下标，找不到返回-1
+
+struct node
+{
+    int key;           // 关键字
+    node *l = NULL;    // 左孩子
+    node *r = NULL;    // 右孩子
+};
+
+/*------------------------------------------------------------函数实现------------------------------------------------------------------------*/
 int cmp(const void *a, const void *b)
 {
     return (*(int *)a) - (*(int *)b);
 }
-/*--------------------------------------------------------------------*/
 int order(int s[], int len, int tar)
 {
     int i, j, k, h;
     int tem[len + 1];
     for (i = 0; i < len; i++)
     {
-        tem[i + 1] = s[i];
+        tem[i + 1] = s[i]; // 1base存放，腾出tem[0]当哨兵
     }
     tem[0] = tar;
-    for (i = len; tar != tem[i]; i--)
+    for (i = len; tar != tem[i]; i--) // 找不到会停在哨兵tem[0]上
         ;
     return i - 1;
 }
@@ -40,14 +51,6 @@ int bisearch(int s[], int len, int tar)
     }
     return -1;
 }
-/*--------------------------------------------------------------------*/
-struct node
-{
-    int key;
-    node *l = NULL;
-    node *r = NULL;
-};
-
 
 int main()
 {

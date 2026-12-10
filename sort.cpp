@@ -1,4 +1,25 @@
 #include <bits/stdc++.h>
+struct node
+{
+    int key;           // 关键字
+    node *next = NULL; // 同桶中的下一个
+};
+
+void out(int s[], int len);                                      // 打印：逐个输出数组
+void swap(int s[], int a, int b);                                // 交换：交换s[a]和s[b]
+int *copy(int s[], int len);                                     // 复制：返回s的副本，便于各排序互不影响
+int *insert(int s[], int len);                                   // 插入排序：依次把当前元素插到前面已排好序的合适位置
+int *shell(int s[], int len);                                    // 希尔排序：增量折半，各组内做插入排序
+int *bubble(int s[], int len);                                   // 冒泡排序：相邻逆序则交换（用异或实现）
+int partition(int s[], int l, int r);                            // 快排划分：取s[l]为枢轴，返回枢轴最终位置
+int *quicksort(int s[], int l, int r);                           // 快速排序：递归划分左右子区间
+void merge(int s[], int l, int r, int m, int len);               // 归并：合并[l,m]、[m+1,r]两段有序区间
+int *merger(int s[], int l, int r, int len);                     // 归并排序：递归二分再合并
+int *bucket(int s[], int len);                                   // 基数排序：按个/十/百位分10个桶，共3轮
+void down(int s[], int m, int len);                              // 向下调整：1base数组中把m位置的大顶堆下沉
+int *heap(int s[], int len);                                     // 堆排序：建大顶堆，再逐个把堆顶换到末尾
+
+/*------------------------------------------------------------函数实现------------------------------------------------------------------------*/
 void out(int s[], int len)
 {
     for (int i = 0; i < len; i++)
@@ -14,12 +35,6 @@ void swap(int s[], int a, int b)
     s[a] = s[b];
     s[b] = t;
 }
-
-struct node
-{
-    int key;
-    node *next = NULL;
-};
 
 int *copy(int s[], int len)
 {
@@ -51,7 +66,7 @@ int *insert(int s[], int len)
 int *shell(int s[], int len)
 {
     int i, j, k;
-    int step = len / 2;
+    int step = len / 2; // 增量，每次减半至1
     while (1)
     {
         for (i = 0; i < step; i++)
@@ -99,7 +114,7 @@ int *bubble(int s[], int len)
 int partition(int s[], int l, int r)
 {
     int p = s[l];
-    while (l < r)
+    while (l < r) // 空出l位置，先右后左交替填坑
     {
         while (l < r && p <= s[r])
         {
@@ -136,7 +151,7 @@ int *quicksort(int s[], int l, int r)
 void merge(int s[], int l, int r, int m, int len)
 {
     int t[len] = {};
-    int a = l, b = m + 1, c = l;
+    int a = l, b = m + 1, c = l; // a、b两段游标，c为t的写入位置
     while (a <= m && b <= r)
     {
         if (s[a] < s[b])
@@ -187,8 +202,8 @@ int *bucket(int s[], int len)
         p->key = s[i];
         res[i] = p;
     }
-    int num = 10;
-    for (int i = 0; i < 3; i++)
+    int num = 10;              // 当前位的权重（10、100、1000）
+    for (int i = 0; i < 3; i++) // 3轮：个位、十位、百位
     {
         node *b[10] = {NULL}; // 桶
         for (int j = 0; j < len; j++)
@@ -236,7 +251,7 @@ int *bucket(int s[], int len)
 
 void down(int s[], int m, int len)
 {
-    int l = m * 2, r = m * 2 + 1;
+    int l = m * 2, r = m * 2 + 1; // 左右孩子下标
 
     if (l > len)
     {
